@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Danh mục sản phẩm - ShoeStore</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <script src="js/auth.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo-wrap">
+                <a href="index.html" class="logo" aria-label="ShoeStore">ShoeStore</a>
+            </div>
+
+            <div class="search-wrap">
+                <form id="search-form" action="category.html" role="search" class="search">
+                    <div class="search-box">
+                        <input id="search-input" name="s" type="search" placeholder="Tìm sản phẩm, thương hiệu..." autocomplete="off" />
+                        <button id="btn_search" type="submit" aria-label="Tìm">🔍</button>
+                    </div>
+                </form>
+            </div>
+
+            <nav class="main-nav" aria-label="Chính">
+                <div class="nav-item">
+                    <a href="category.html" class="nav-link">Danh mục</a>
+                </div>
+                <div class="nav-item">
+                    <a href="product.html?tag=best-seller" class="nav-link">Sản phẩm bán chạy</a>
+                </div>
+                <div class="nav-item">
+                    <a href="product.html?sale=50" class="nav-link">Sale 50%</a>
+                </div>
+                <div class="nav-item" id="admin-nav-item" style="display: none;">
+                    <a href="admin.html" class="nav-link">Quản lý sản phẩm</a>
+                </div>
+            </nav>
+
+            <div class="header-actions" id="header-actions">
+                <a href="cart.html" id="cart-link" class="icon-btn" aria-label="Giỏ hàng">🛒<span id="cart-count" class="badge">0</span></a>
+                <div id="auth-area" class="auth-area">
+                    <button id="account-toggle" class="icon-btn account-icon" aria-label="Tài khoản" type="button">👤</button>
+                    <div id="account-menu" class="account-menu">
+                        <div class="account-menu-body" id="account-menu-body"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero / Banner -->
+    <section class="hero">
+        <div class="container hero-inner">
+            <div class="hero-slider" id="hero-slider">
+                <div class="hero-item active"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1400&q=80" alt="Sneaker collection" loading="lazy"></div>
+                <div class="hero-item"><img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1400&q=80" alt="Running shoes" loading="lazy"></div>
+                <div class="hero-item"><img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=1400&q=80" alt="Sport shoes" loading="lazy"></div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <section class="filter-bar">
+            <form id="filter-form" class="filter-form" action="category.html" method="get">
+                <select id="filter-price" name="price" aria-label="Lọc theo giá">
+                    <option value="all">Giá</option>
+                    <option value="0-300">Dưới 300k</option>
+                    <option value="300-700">300k - 700k</option>
+                    <option value="700-1500">700k - 1.5tr</option>
+                    <option value="1500-3000">1.5tr - 3tr</option>
+                    <option value="3000+">Trên 3tr</option>
+                </select>
+                <select id="filter-category" name="cat" aria-label="Lọc theo loại">
+                    <option value="all">Loại</option>
+                    <option value="sneakers">Sneakers</option>
+                    <option value="running">Chạy bộ</option>
+                    <option value="sandal">Sandal / dép</option>
+                    <option value="casual">Casual</option>
+                    <option value="formal">Giày tây</option>
+                </select>
+                <select id="filter-size" name="size" aria-label="Lọc theo kích cỡ">
+                    <option value="all">Size</option>
+                    <option value="36">36</option>
+                    <option value="37">37</option>
+                    <option value="38">38</option>
+                    <option value="39">39</option>
+                    <option value="40">40</option>
+                    <option value="41">41</option>
+                    <option value="42">42</option>
+                    <option value="43">43</option>
+                </select>
+                <select id="sort-by" name="sort" aria-label="Sắp xếp">
+                    <option value="featured">Nổi bật</option>
+                    <option value="price-asc">Giá tăng dần</option>
+                    <option value="price-desc">Giá giảm dần</option>
+                    <option value="newest">Mới nhất</option>
+                </select>
+                <button type="submit" class="btn btn-outline">Lọc</button>
+            </form>
+        </section>
+
+        <section class="featured-section">
+            <div class="section-head">
+                <h1 class="section-title">Danh mục sản phẩm</h1>
+                <div class="admin-actions" id="admin-add-wrap">
+                    <button id="admin-add-product" class="btn btn-outline btn-sm">+ Thêm sản phẩm</button>
+                </div>
+            </div>
+            <div id="product-list" class="product-grid" aria-live="polite">
+                <template id="product-card-template">
+                    <article class="product-card" role="article" tabindex="0">
+                        <a class="product-link" href="product.html">
+                            <img class="product-image" src="assets/placeholder.jpg" alt="">
+                        </a>
+                        <div class="product-info">
+                            <h3 class="product-title">Tên sản phẩm</h3>
+                            <p class="product-brand">Thương hiệu</p>
+                            <p class="product-sizes muted">Size: 36-43</p>
+                            <span class="visually-hidden product-cat">category</span>
+                            <div class="price-row">
+                                <span class="price">₫0</span>
+                                <button class="add-to-cart btn-sm" data-id="">Thêm vào giỏ</button>
+                                <div class="admin-actions admin-inline">
+                                    <button class="btn-sm admin-edit" type="button">Sửa</button>
+                                    <button class="btn-sm admin-delete" type="button">Xóa</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </template>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <h4>ShoeStore</h4>
+                <p>Shop giày dép online — giao nhanh, đổi trả dễ dàng.</p>
+            </div>
+            <div class="footer-links">
+                <h5>Thông tin</h5>
+                <a href="#">Về chúng tôi</a>
+                <a href="#">Vận chuyển</a>
+                <a href="#">Đổi trả</a>
+            </div>
+            <div class="footer-contact">
+                <h5>Liên hệ</h5>
+                <p>1900.000.000</p>
+                <p>support@example.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <span>© <span id="year"></span> ShoeStore</span>
+            <div class="social">
+                <a href="#" aria-label="Facebook">f</a>
+                <a href="#" aria-label="Instagram">✶</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const yearEl = document.getElementById('year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            const authArea = document.getElementById('auth-area');
+            if (authArea) {
+                const menuBody = document.getElementById('account-menu-body');
+                const toggleBtn = document.getElementById('account-toggle');
+
+                function renderMenu() {
+                    const user = (typeof Auth !== 'undefined' && Auth.currentUser) ? Auth.currentUser() : null;
+                    const isAdmin = (typeof Auth !== 'undefined' && Auth.isAdmin) ? Auth.isAdmin() : false;
+                    const adminNavItem = document.getElementById('admin-nav-item');
+                    
+                    // Show/hide admin nav item
+                    if (adminNavItem) {
+                        adminNavItem.style.display = isAdmin ? 'block' : 'none';
+                    }
+                    
+                    // Hide add-to-cart buttons for admin
+                    document.querySelectorAll('.add-to-cart').forEach(btn => {
+                        btn.style.display = isAdmin ? 'none' : '';
+                    });
+                    
+                    if (user) {
+                        menuBody.innerHTML = `
+                            <div class="muted">Xin chào, <strong>${user.name}</strong></div>
+                            <div class="muted">${user.username || ''}</div>
+                            <button id="logout-btn" class="btn btn-primary btn-block">Đăng xuất</button>
+                        `;
+                        const btn = menuBody.querySelector('#logout-btn');
+                        if (btn) {
+                            btn.addEventListener('click', () => {
+                                if (typeof Auth !== 'undefined' && Auth.logout) {
+                                    Auth.logout();
+                                }
+                                location.href = 'category.html';
+                            });
+                        }
+                    } else {
+                        menuBody.innerHTML = `
+                            <a href="login.html" class="btn btn-primary btn-block">Đăng nhập</a>
+                            <a href="register.html" class="btn btn-outline btn-block">Đăng ký</a>
+                        `;
+                    }
+                }
+
+                function closeMenu() {
+                    authArea.classList.remove('open');
+                }
+
+                toggleBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    renderMenu();
+                    authArea.classList.toggle('open');
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!authArea.contains(e.target)) closeMenu();
+                });
+
+                renderMenu();
+            }
+        });
+    </script>
+    <script>
+        // Simple hero rotation every 5s
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = Array.from(document.querySelectorAll('#hero-slider .hero-item'));
+            if (!slides.length) return;
+            let current = 0;
+            const show = (idx) => {
+                slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+            };
+            setInterval(() => {
+                current = (current + 1) % slides.length;
+                show(current);
+            }, 5000);
+        });
+    </script>
+</body>
+
+</html>
+

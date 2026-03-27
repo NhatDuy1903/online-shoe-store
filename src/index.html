@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ShoeStore — Giày thời trang</title>
+    <meta name="description" content="Cửa hàng giày dép — sneakers, sandals, boots. Mua online, giao nhanh." />
+    <link rel="stylesheet" href="css/main.css" />
+    <script src="js/auth.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+    <!-- Header (logo, search, main nav, cart/account) -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo-wrap">
+                <a href="index.html" class="logo" aria-label="ShoeStore">ShoeStore</a>
+            </div>
+
+            <div class="search-wrap">
+                <form id="search-form" action="product.html" role="search" class="search">
+                    <div class="search-box">
+                        <input id="search-input" name="s" type="search" placeholder="Tìm sản phẩm, thương hiệu..." autocomplete="off" />
+                        <button id="btn_search" type="submit" aria-label="Tìm">🔍</button>
+                    </div>
+                </form>
+            </div>
+
+            <nav class="main-nav" aria-label="Chính">
+                <div class="nav-item">
+                    <a href="category.html" class="nav-link">Danh mục</a>
+                </div>
+                <div class="nav-item">
+                    <a href="product.html?tag=best-seller" class="nav-link">Sản phẩm bán chạy</a>
+                </div>
+                <div class="nav-item">
+                    <a href="product.html?sale=50" class="nav-link">Sale 50%</a>
+                </div>
+                <div class="nav-item" id="admin-nav-item" style="display: none;">
+                    <a href="admin.html" class="nav-link">Quản lý sản phẩm</a>
+                </div>
+            </nav>
+
+            <div class="header-actions" id="header-actions">
+                <a href="cart.html" id="cart-link" class="icon-btn" aria-label="Giỏ hàng">🛒<span id="cart-count" class="badge">0</span></a>
+
+                <div id="auth-area" class="auth-area">
+                    <button id="account-toggle" class="icon-btn account-icon" aria-label="Tài khoản" type="button">👤</button>
+                    <div id="account-menu" class="account-menu">
+                        <div class="account-menu-body" id="account-menu-body">
+                            <!-- filled by script -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero / Carousel -->
+    <section class="hero">
+        <div class="container hero-inner">
+            <div class="hero-slider" id="hero-slider">
+                <div class="hero-item active"><img src="https://images.unsplash.com/photo-1528701800489-20be9ee3d8c5?auto=format&fit=crop&w=1400&q=80" alt="Sneaker roadster" loading="lazy"></div>
+                <div class="hero-item"><img src="https://images.unsplash.com/photo-1528701800481-4607dce0b1e1?auto=format&fit=crop&w=1400&q=80" alt="Runner white" loading="lazy"></div>
+                <div class="hero-item"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1400&q=80" alt="Classic low-top" loading="lazy"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category / Featured -->
+    <section class="container featured-section">
+        <div class="section-head">
+            <h2 class="section-title">Sản phẩm nổi bật</h2>
+            <div class="admin-actions" id="admin-add-wrap">
+                <button id="admin-add-product" class="btn btn-outline btn-sm">+ Thêm sản phẩm</button>
+            </div>
+        </div>
+        <div id="product-list" class="product-grid" aria-live="polite">
+            <!-- template used by js/main.js -->
+            <template id="product-card-template">
+                <article class="product-card" role="article" tabindex="0">
+                    <a class="product-link" href="product.html">
+                        <img class="product-image" src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=900&q=80" alt="Giày thể thao">
+                    </a>
+                    <div class="product-info">
+                        <h3 class="product-title">Tên sản phẩm</h3>
+                        <p class="product-brand">Thương hiệu</p>
+                        <p class="product-sizes muted">Size: 36-43</p>
+                        <span class="visually-hidden product-cat">category</span>
+                        <div class="price-row">
+                            <span class="price">₫0</span>
+                            <button class="add-to-cart btn-sm" data-id="">Thêm vào giỏ</button>
+                            <div class="admin-actions admin-inline">
+                                <button class="btn-sm admin-edit" type="button">Sửa</button>
+                                <button class="btn-sm admin-delete" type="button">Xóa</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </template>
+        </div>
+
+        <div class="section-view-more">
+        </div>
+    </section>
+
+    <!-- Inline sections (promo / blog) -->
+    <section class="container promo-grid">
+        <div class="promo-item"><img src="assets/promo-1.jpg" alt="Promo 1"></div>
+        <div class="promo-item"><img src="assets/promo-2.jpg" alt="Promo 2"></div>
+        <div class="promo-item"><img src="assets/promo-3.jpg" alt="Promo 3"></div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="container newsletter-section">
+        <div class="newsletter-card form-shell">
+            <div class="newsletter-copy">
+                <h3 class="form-title">Nhận ưu đãi mỗi tuần</h3>
+                <p class="muted">Đăng ký email để nhận thông tin ra mắt sản phẩm và voucher độc quyền.</p>
+            </div>
+            <form class="newsletter-form form-grid" action="#" method="post">
+                <div class="input-control">
+                    <label for="newsletter-email">Email của bạn</label>
+                    <input id="newsletter-email" name="email" type="email" placeholder="you@example.com" required>
+                </div>
+                <div class="input-control newsletter-action">
+                    <label class="visually-hidden" for="newsletter-submit">Đăng ký</label>
+                    <button id="newsletter-submit" class="btn btn-primary btn-block" type="submit">Đăng ký</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <h4>ShoeStore</h4>
+                <p>Shop giày dép online — giao nhanh, đổi trả dễ dàng.</p>
+            </div>
+            <div class="footer-links">
+                <h5>Thông tin</h5>
+                <a href="#">Về chúng tôi</a>
+                <a href="#">Vận chuyển</a>
+                <a href="#">Đổi trả</a>
+            </div>
+            <div class="footer-contact">
+                <h5>Liên hệ</h5>
+                <p>1900.000.000</p>
+                <p>support@example.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <span>© <span id="year"></span> ShoeStore</span>
+            <div class="social">
+                <a href="#" aria-label="Facebook">f</a>
+                <a href="#" aria-label="Instagram">✶</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Minimal inline behaviour for header auth & year -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const yearEl = document.getElementById('year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            // Update auth area (auth.js must expose Auth)
+            const authArea = document.getElementById('auth-area');
+            if (authArea) {
+                const menuBody = document.getElementById('account-menu-body');
+                const toggleBtn = document.getElementById('account-toggle');
+                const adminNavItem = document.getElementById('admin-nav-item');
+
+                function renderMenu() {
+                    const user = (typeof Auth !== 'undefined' && Auth.currentUser) ? Auth.currentUser() : null;
+                    const isAdmin = (typeof Auth !== 'undefined' && Auth.isAdmin) ? Auth.isAdmin() : false;
+
+                    // Show/hide admin nav item
+                    if (adminNavItem) {
+                        adminNavItem.style.display = isAdmin ? 'block' : 'none';
+                    }
+
+                    // Hide add-to-cart buttons for admin
+                    document.querySelectorAll('.add-to-cart').forEach(btn => {
+                        btn.style.display = isAdmin ? 'none' : '';
+                    });
+
+                    if (user) {
+                        menuBody.innerHTML = `
+                            <div class="muted">Xin chào, <strong>${user.name}</strong></div>
+                            <div class="muted">${user.username || ''}</div>
+                            <button id="logout-btn" class="btn btn-primary btn-block">Đăng xuất</button>
+                        `;
+                        const btn = menuBody.querySelector('#logout-btn');
+                        if (btn) {
+                            btn.addEventListener('click', () => {
+                                if (typeof Auth !== 'undefined' && Auth.logout) {
+                                    Auth.logout();
+                                }
+                                location.href = 'index.html';
+                            });
+                        }
+                    } else {
+                        menuBody.innerHTML = `
+                            <a href="login.html" class="btn btn-primary btn-block">Đăng nhập</a>
+                            <a href="register.html" class="btn btn-outline btn-block">Đăng ký</a>
+                        `;
+                    }
+                }
+
+                function closeMenu() {
+                    authArea.classList.remove('open');
+                }
+
+                toggleBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    renderMenu(); // refresh state each open
+                    authArea.classList.toggle('open');
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!authArea.contains(e.target)) closeMenu();
+                });
+
+                renderMenu();
+            }
+
+            // prevent add-to-cart without login (main.js will call addToCart, this intercepts earlier)
+            document.body.addEventListener('click', (e) => {
+                const btn = e.target.closest ? e.target.closest('.add-to-cart') : null;
+                if (!btn) return;
+                if (typeof Auth !== 'undefined' && !Auth.isLoggedIn()) {
+                    e.preventDefault();
+                    const redirect = encodeURIComponent(location.pathname + location.search);
+                    location.href = `login.html?redirect=${redirect}`;
+                }
+            }, true);
+        });
+    </script>
+    <script>
+        // Simple hero rotation every 5s
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = Array.from(document.querySelectorAll('#hero-slider .hero-item'));
+            if (!slides.length) return;
+            let current = 0;
+            const show = (idx) => {
+                slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+            };
+            setInterval(() => {
+                current = (current + 1) % slides.length;
+                show(current);
+            }, 5000);
+        });
+    </script>
+</body>
+
+</html>

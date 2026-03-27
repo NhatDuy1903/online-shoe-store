@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Đăng nhập - ShoeStore</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <script src="js/auth.js" defer></script>
+</head>
+
+<body class="auth-page">
+    <main class="container auth-container">
+        <div class="auth-card form-shell">
+            <h1 class="form-title">Đăng nhập</h1>
+            <form id="login-form" class="form-card" autocomplete="on">
+                <div class="input-control">
+                    <label for="login-username">Tài khoản</label>
+                    <input id="login-username" name="username" type="text" required placeholder="Nhập tài khoản">
+                </div>
+                <div class="input-control">
+                    <label for="login-password">Mật khẩu</label>
+                    <div class="password-input-wrapper">
+                        <input id="login-password" name="password" type="password" required placeholder="••••••••">
+                        <button type="button" id="toggle-password" class="password-toggle" aria-label="Hiện/ẩn mật khẩu">👁️</button>
+                    </div>
+                </div>
+
+                <div class="form-row between">
+                    <label class="form-inline"><input id="remember-chk" type="checkbox" name="remember"> Ghi nhớ</label>
+                    <a href="forgot-password.html" class="muted">Quên mật khẩu?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Đăng nhập</button>
+
+                <div class="muted center">Hoặc đăng nhập bằng</div>
+                <div class="social-row">
+                    <button id="fb-login" type="button" class="btn btn-social btn-facebook">Facebook</button>
+                    <button id="google-login" type="button" class="btn btn-outline">Google</button>
+                </div>
+
+                <p class="center">Chưa có tài khoản? <a href="register.html">Đăng ký</a></p>
+                <div id="msg" class="form-msg muted"></div>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        (function() {
+            const REM_KEY = 'remember_cred_v1';
+            document.addEventListener('DOMContentLoaded', () => {
+                const params = new URLSearchParams(location.search);
+                const redirect = params.get('redirect') ? decodeURIComponent(params.get('redirect')) : 'index.html';
+                const msgEl = document.getElementById('msg');
+                const form = document.getElementById('login-form');
+                const usernameIn = document.getElementById('login-username');
+                const passIn = document.getElementById('login-password');
+                const remChk = document.getElementById('remember-chk');
+                const togglePassBtn = document.getElementById('toggle-password');
+
+                // Toggle password visibility
+                if (togglePassBtn) {
+                    togglePassBtn.addEventListener('click', () => {
+                        const type = passIn.getAttribute('type') === 'password' ? 'text' : 'password';
+                        passIn.setAttribute('type', type);
+                        togglePassBtn.textContent = type === 'password' ? '👁️' : '🙈';
+                    });
+                }
+
+                // prefill if remembered
+                try {
+                    const remembered = JSON.parse(localStorage.getItem(REM_KEY) || 'null');
+                    if (remembered && remembered.username) {
+                        usernameIn.value = remembered.username;
+                        passIn.value = remembered.password || '';
+                        remChk.checked = true;
+                    }
+                } catch {}
+
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const fd = new FormData(form);
+                    const res = Auth.login({
+                        username: fd.get('username'),
+                        password: fd.get('password')
+                    });
+                    if (!res.ok) {
+                        msgEl.textContent = res.error;
+                        return;
+                    }
+
+                    // remember credentials if checkbox checked (demo, insecure)
+                    if (remChk.checked) {
+                        try {
+                            localStorage.setItem(REM_KEY, JSON.stringify({
+                                username: fd.get('username'),
+                                password: fd.get('password')
+                            }));
+                        } catch {}
+                    } else {
+                        localStorage.removeItem(REM_KEY);
+                    }
+
+                    // show success message then redirect
+                    msgEl.style.color = 'green';
+                    msgEl.textContent = 'Đăng nhập thành công. Chuyển hướng...';
+                    setTimeout(() => location.href = redirect, 700);
+                });
+
+                document.getElementById('fb-login').addEventListener('click', () => {
+                    // UI-only FB button (no OAuth)
+                    alert('Đăng nhập bằng Facebook tạm thời không khả dụng.');
+                });
+                document.getElementById('google-login').addEventListener('click', () => {
+                    alert('Đăng nhập bằng Google tạm thời không khả dụng.');
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,133 @@
+[{
+        "id": "p001",
+        "title": "Sneaker Classic",
+        "brand": "UrbanWalk",
+        "price": 1250000,
+        "category": "sneakers",
+        "sizes": [36, 37, 38, 39, 40, 41],
+        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+        "description": "Sneaker đa dụng, đế êm, thiết kế cổ điển phù hợp đi học và dạo phố.",
+        "createdAt": "2025-01-05T09:00:00Z"
+    },
+    {
+        "id": "p002",
+        "title": "Run Fast Pro",
+        "brand": "SpeedX",
+        "price": 990000,
+        "category": "sneakers",
+        "sizes": [38, 39, 40, 41, 42],
+        "image": "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80",
+        "description": "Giày chạy bộ nhẹ, thoáng khí, hỗ trợ tốt cho bàn chân khi tập luyện.",
+        "createdAt": "2025-02-10T10:30:00Z"
+    },
+    {
+        "id": "p003",
+        "title": "Boot Explorer",
+        "brand": "TrailBase",
+        "price": 1890000,
+        "category": "boots",
+        "sizes": [39, 40, 41, 42],
+        "image": "https://images.unsplash.com/photo-1605812860427-4014439f3c4d?auto=format&fit=crop&w=800&q=80",
+        "description": "Boot bền, chống trượt, phù hợp đi dã ngoại và thời tiết lạnh.",
+        "createdAt": "2025-03-01T08:20:00Z"
+    },
+    {
+        "id": "p004",
+        "title": "Urban Chelsea",
+        "brand": "LeatherLine",
+        "price": 1590000,
+        "category": "boots",
+        "sizes": [38, 39, 40, 41],
+        "image": "https://images.unsplash.com/photo-1608256246200-53bd3c3d5543?auto=format&fit=crop&w=800&q=80",
+        "description": "Chelsea boot bằng da thật, phong cách công sở & dạo phố.",
+        "createdAt": "2025-03-15T12:00:00Z"
+    },
+    {
+        "id": "p005",
+        "title": "Summer Sandal",
+        "brand": "SunSteps",
+        "price": 450000,
+        "category": "sandals",
+        "sizes": [36, 37, 38, 39],
+        "image": "https://images.unsplash.com/photo-1575540953760-67e6c5c0c0c0?auto=format&fit=crop&w=800&q=80",
+        "description": "Sandal nhẹ, quai mềm, thích hợp đi biển và dạo phố mùa hè.",
+        "createdAt": "2025-04-02T09:45:00Z"
+    },
+    {
+        "id": "p006",
+        "title": "Beach Slide",
+        "brand": "SunSteps",
+        "price": 220000,
+        "category": "sandals",
+        "sizes": [36, 37, 38, 39, 40],
+        "image": "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80",
+        "description": "Dép slide đơn giản, chống nước, dễ lau chùi.",
+        "createdAt": "2025-04-05T11:10:00Z"
+    },
+    {
+        "id": "p007",
+        "title": "Kids Fun",
+        "brand": "TinyFeet",
+        "price": 350000,
+        "category": "kids",
+        "sizes": [28, 29, 30, 31, 32],
+        "image": "https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?auto=format&fit=crop&w=800&q=80",
+        "description": "Giày trẻ em nhiều màu sắc, đế chống trượt an toàn cho bé.",
+        "createdAt": "2025-05-01T07:30:00Z"
+    },
+    {
+        "id": "p008",
+        "title": "Casual Loafer",
+        "brand": "Comforto",
+        "price": 780000,
+        "category": "loafers",
+        "sizes": [39, 40, 41, 42],
+        "image": "https://images.unsplash.com/photo-1560072810-1b4e668f58a3?auto=format&fit=crop&w=800&q=80",
+        "description": "Loafer thời trang, phù hợp công sở nhẹ nhàng.",
+        "createdAt": "2025-05-20T14:00:00Z"
+    },
+    {
+        "id": "p009",
+        "title": "Trail Runner",
+        "brand": "TrailBase",
+        "price": 1290000,
+        "category": "sneakers",
+        "sizes": [40, 41, 42, 43],
+        "image": "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=800&q=80",
+        "description": "Giày leo núi nhẹ, đế bám tốt, bảo vệ cổ chân.",
+        "createdAt": "2025-06-10T09:15:00Z"
+    },
+    {
+        "id": "p010",
+        "title": "Minimal Slip-On",
+        "brand": "UrbanWalk",
+        "price": 650000,
+        "category": "casual",
+        "sizes": [36, 37, 38, 39, 40],
+        "image": "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=80",
+        "description": "Slip-on tối giản, dễ mang, phối đồ nhanh.",
+        "createdAt": "2025-06-25T16:40:00Z"
+    },
+    {
+        "id": "p011",
+        "title": "Comfort Orthotic",
+        "brand": "HealthStep",
+        "price": 1390000,
+        "category": "orthopedic",
+        "sizes": [38, 39, 40, 41, 42],
+        "image": "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80",
+        "description": "Giày hỗ trợ lòng bàn chân, phù hợp người cần trợ lực đặc biệt.",
+        "createdAt": "2025-07-05T10:00:00Z"
+    },
+    {
+        "id": "p012",
+        "title": "Slip-On Canvas",
+        "brand": "EveryDay",
+        "price": 420000,
+        "category": "casual",
+        "sizes": [36, 37, 38, 39, 40],
+        "image": "https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?auto=format&fit=crop&w=800&q=80",
+        "description": "Giày vải casual, thoáng khí, dễ giặt.",
+        "createdAt": "2025-07-15T09:00:00Z"
+    }
+]

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Chi tiết sản phẩm - ShoeStore</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #11182b;
+            --soft: #1b2438;
+            --accent: #6cf3c5;
+            --muted: #9ca3af;
+            --text: #e5e7eb;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 20%, rgba(108, 243, 197, 0.08), transparent 35%),
+                radial-gradient(circle at 80% 10%, rgba(108, 176, 243, 0.08), transparent 30%),
+                radial-gradient(circle at 50% 80%, rgba(255, 255, 255, 0.05), transparent 40%),
+                var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+        }
+
+        .site-header {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(108, 243, 197, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .header-inner {
+            display: grid;
+            grid-template-columns: auto 1fr auto auto;
+            gap: 16px;
+            align-items: center;
+            padding: 18px 0;
+        }
+
+        .logo {
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            color: #fff;
+        }
+
+        .search {
+            background: var(--soft);
+            border: 1px solid rgba(108, 243, 197, 0.2);
+            border-radius: 12px;
+            padding: 6px 10px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .search:focus-within {
+            border-color: var(--accent);
+            box-shadow: 0 10px 40px rgba(108, 243, 197, 0.12);
+        }
+
+        .search input {
+            background: transparent;
+            border: none;
+            color: var(--text);
+            outline: none;
+        }
+
+        .search button {
+            background: linear-gradient(135deg, #6cf3c5, #61dafb);
+            border: none;
+            color: #0b1020;
+            padding: 8px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .main-nav a {
+            color: var(--text);
+            padding: 8px 12px;
+            border-radius: 10px;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .main-nav a:hover {
+            background: rgba(108, 243, 197, 0.1);
+            color: #fff;
+        }
+
+        .icon-btn {
+            position: relative;
+        }
+
+        .badge {
+            background: #ef4444;
+            color: #fff;
+            border-radius: 999px;
+            padding: 2px 8px;
+            font-size: 12px;
+            position: absolute;
+            top: -6px;
+            right: -10px;
+        }
+
+        main {
+            padding: 26px 0 70px;
+        }
+
+        .page-controls a {
+            color: var(--accent);
+            border-color: rgba(108, 243, 197, 0.35);
+        }
+
+        .breadcrumb {
+            color: var(--muted);
+            margin: 12px 0 20px;
+        }
+
+        .product-detail {
+            background: linear-gradient(145deg, rgba(17, 24, 43, 0.95), rgba(15, 23, 42, 0.92));
+            border: 1px solid rgba(108, 243, 197, 0.15);
+            border-radius: 22px;
+            padding: 28px;
+            box-shadow: 0 20px 80px rgba(0, 0, 0, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-detail::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 20% 20%, rgba(108, 243, 197, 0.08), transparent 35%);
+            pointer-events: none;
+        }
+
+        .product-detail-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 28px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-gallery {
+            background: var(--soft);
+            border-radius: 18px;
+            padding: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: inset 0 0 0 1px rgba(108, 243, 197, 0.05);
+        }
+
+        .product-gallery img {
+            width: 100%;
+            border-radius: 14px;
+            box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+            object-fit: cover;
+        }
+
+        .product-meta h1 {
+            margin: 0;
+            font-size: 28px;
+            letter-spacing: -0.02em;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .price {
+            font-size: 30px;
+            font-weight: 800;
+            margin: 14px 0 16px;
+            background: linear-gradient(135deg, #6cf3c5, #61dafb);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        select {
+            width: 100%;
+            background: var(--soft);
+            color: var(--text);
+            border: 1px solid rgba(108, 243, 197, 0.2);
+            border-radius: 12px;
+            padding: 12px 14px;
+            outline: none;
+            margin-bottom: 16px;
+        }
+
+        select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 12px 35px rgba(108, 243, 197, 0.14);
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 14px 0 18px;
+        }
+
+        .btn {
+            border-radius: 12px;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #fff;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6cf3c5, #61dafb);
+            color: #0b1020;
+            border: none;
+            box-shadow: 0 15px 45px rgba(108, 243, 197, 0.35);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(108, 243, 197, 0.3);
+            color: #e0f9f2;
+        }
+
+        .btn-primary:hover,
+        .btn-outline:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 40px rgba(108, 243, 197, 0.25);
+        }
+
+        .product-description {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 14px;
+            padding: 14px 16px;
+            line-height: 1.65;
+            color: var(--text);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .info-cards {
+            margin-top: 22px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(108, 243, 197, 0.15);
+            border-radius: 14px;
+            padding: 14px 16px;
+        }
+
+        .info-card strong {
+            color: #fff;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .site-footer {
+            border-top: 1px solid rgba(108, 243, 197, 0.15);
+            background: rgba(17, 24, 43, 0.9);
+        }
+
+        @media (max-width: 900px) {
+            .header-inner {
+                grid-template-columns: 1fr;
+                justify-items: start;
+            }
+
+            .product-detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <script src="js/auth.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/products.js" defer></script>
+    <script src="js/cart.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo-wrap"><a href="index.html" class="logo">ShoeStore</a></div>
+            <form id="search-form" class="search"><input name="s" type="search" placeholder="Tìm..."><button>🔍</button></form>
+            <nav class="main-nav">
+                <a href="category.html">Danh mục</a>
+                <a href="product.html?tag=best-seller">Sản phẩm bán chạy</a>
+                <a href="product.html?sale=50">Sale 50%</a>
+                <a href="admin.html" id="admin-nav-link" style="display: none;">Quản lý sản phẩm</a>
+            </nav>
+            <div class="header-actions"><a href="cart.html" class="icon-btn">🛒<span id="cart-count" class="badge">0</span></a>
+                <div id="auth-area"><a href="login.html">Đăng nhập</a></div>
+            </div>
+        </div>
+    </header>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const a = document.getElementById('auth-area');
+            if (a && typeof Auth !== 'undefined') {
+                const u = Auth.currentUser();
+                if (u) a.innerHTML = `<span class="muted">Xin chào, ${u.name}</span> <button id="logout-btn" class="btn btn-link">Đăng xuất</button>`;
+                const btn = document.getElementById('logout-btn');
+                if (btn) btn.addEventListener('click', () => {
+                    Auth.logout();
+                    location.href = 'index.html';
+                });
+            }
+        });
+    </script>
+    <main class="container">
+        <div class="page-controls">
+            <a href="index.html" class="btn btn-outline">← Trở về trang chủ</a>
+        </div>
+
+        <nav class="breadcrumb" aria-label="Điều hướng">
+            <a href="index.html">Trang chủ</a> › <a href="index.html#product-list">Sản phẩm</a> › <span id="breadcrumb-product">Chi tiết</span>
+        </nav>
+
+        <section id="product-detail" class="product-detail">
+            <div class="product-detail-grid">
+                <div class="product-gallery">
+                    <img id="detail-image" src="assets/placeholder.jpg" alt="Hình sản phẩm">
+                </div>
+                <div class="product-meta">
+                    <h1 id="detail-title">Tên sản phẩm</h1>
+                    <p id="detail-brand" class="muted">Thương hiệu</p>
+                    <div class="price" id="detail-price">₫0</div>
+
+                    <label for="select-size">Kích cỡ</label>
+                    <select id="select-size">
+                        <option value="">Chọn</option>
+                    </select>
+
+                    <div class="actions">
+                        <button id="detail-add-to-cart" class="btn btn-primary" data-id="">Thêm vào giỏ</button>
+                        <a id="buy-now" class="btn btn-outline" href="checkout.html">Mua ngay</a>
+                    </div>
+
+                    <div id="detail-description" class="product-description"></div>
+                </div>
+            </div>
+            <div class="info-cards">
+                <div class="info-card">
+                    <strong>Giao hàng nhanh</strong>
+                    <span>Miễn phí nội thành với đơn từ 700.000₫.</span>
+                </div>
+                <div class="info-card">
+                    <strong>Đổi size dễ dàng</strong>
+                    <span>Hỗ trợ đổi trong 7 ngày, giữ hộp và tem.</span>
+                </div>
+                <div class="info-card">
+                    <strong>Bảo hành chính hãng</strong>
+                    <span>Hoàn tiền 100% nếu phát hiện hàng giả.</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-bottom">
+            <span>© <span id="year"></span> ShoeStore</span>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // load product id and populate (kept simple)
+        (function() {
+            function q(name) {
+                const params = new URLSearchParams(location.search);
+                return params.get(name);
+            }
+            const pid = q('id') || 'p001';
+            async function loadDetail() {
+                try {
+                    const res = await fetch('data/products.json');
+                    const data = await res.json();
+                    const p = (Array.isArray(data) ? data : data.products || []).find(x => x.id === pid);
+                    if (!p) return;
+                    document.getElementById('detail-title').textContent = p.title;
+                    document.getElementById('detail-brand').textContent = p.brand || '';
+                    document.getElementById('detail-price').textContent = new Intl.NumberFormat('vi-VN', {
+                        style: 'currency',
+                        currency: 'VND'
+                    }).format(p.price || 0);
+                    document.getElementById('detail-image').src = p.image || 'assets/placeholder.jpg';
+                    document.getElementById('detail-description').textContent = p.description || '';
+                    const sizeSel = document.getElementById('select-size');
+                    sizeSel.innerHTML = '<option value="">Chọn</option>';
+                    (p.sizes || []).forEach(s => {
+                        const o = document.createElement('option');
+                        o.value = s;
+                        o.textContent = s;
+                        sizeSel.appendChild(o);
+                    });
+                    document.getElementById('detail-add-to-cart').dataset.id = p.id;
+
+                    // Hide add-to-cart and buy-now buttons for admin
+                    if (typeof Auth !== 'undefined' && Auth.isAdmin && Auth.isAdmin()) {
+                        document.getElementById('detail-add-to-cart').style.display = 'none';
+                        document.getElementById('buy-now').style.display = 'none';
+                    }
+                } catch (err) {
+                    console.warn(err);
+                }
+            }
+
+            // Show/hide admin nav link
+            if (typeof Auth !== 'undefined' && Auth.isAdmin && Auth.isAdmin()) {
+                const adminNavLink = document.getElementById('admin-nav-link');
+                if (adminNavLink) adminNavLink.style.display = 'inline-block';
+            }
+
+            loadDetail();
+
+            // require login for add-to-cart / buy-now
+            document.body.addEventListener('click', (e) => {
+                const addBtn = e.target.closest ? e.target.closest('#detail-add-to-cart') : null;
+                const buyBtn = e.target.closest ? e.target.closest('#buy-now') : null;
+                if (addBtn || buyBtn) {
+                    if (typeof Auth !== 'undefined' && !Auth.isLoggedIn()) {
+                        e.preventDefault();
+                        const redirect = encodeURIComponent(location.pathname + location.search);
+                        location.href = `login.html?redirect=${redirect}`;
+                        return;
+                    }
+                }
+            }, true);
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Quản lý sản phẩm - Admin - ShoeStore</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <script src="js/auth.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <style>
+        .admin-page {
+            padding: 24px 0;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .product-admin-list {
+            display: grid;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .product-admin-item {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px;
+            display: grid;
+            grid-template-columns: 80px 1fr auto auto;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .product-admin-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .product-admin-info h3 {
+            margin: 0 0 4px;
+            font-size: 1.1rem;
+        }
+
+        .product-admin-info p {
+            margin: 4px 0;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .product-admin-price {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .product-admin-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--panel);
+            border-radius: var(--radius);
+            padding: 24px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--muted);
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .sizes-input {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .size-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 8px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .size-tag button {
+            background: none;
+            border: none;
+            color: var(--muted);
+            cursor: pointer;
+            padding: 0;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo-wrap">
+                <a href="index.html" class="logo" aria-label="ShoeStore">ShoeStore</a>
+            </div>
+            <div class="search-wrap">
+                <form id="search-form" action="category.html" role="search" class="search">
+                    <div class="search-box">
+                        <input id="search-input" name="s" type="search" placeholder="Tìm sản phẩm..." autocomplete="off" />
+                        <button type="submit" aria-label="Tìm">🔍</button>
+                    </div>
+                </form>
+            </div>
+            <nav class="main-nav" aria-label="Chính">
+                <div class="nav-item">
+                    <a href="category.html" class="nav-link">Danh mục</a>
+                </div>
+                <div class="nav-item">
+                    <a href="product.html?tag=best-seller" class="nav-link">Sản phẩm bán chạy</a>
+                </div>
+                <div class="nav-item">
+                    <a href="product.html?sale=50" class="nav-link">Sale 50%</a>
+                </div>
+            </nav>
+            <div class="header-actions">
+                <a href="cart.html" class="icon-btn" aria-label="Giỏ hàng">🛒<span id="cart-count" class="badge">0</span></a>
+                <div id="auth-area" class="auth-area">
+                    <button id="account-toggle" class="icon-btn account-icon" type="button">👤</button>
+                    <div id="account-menu" class="account-menu">
+                        <div id="account-menu-body" class="account-menu-body"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container admin-page">
+        <div id="admin-content" style="display: none;">
+            <div class="admin-header">
+                <h1>Quản lý sản phẩm</h1>
+                <div class="admin-actions">
+                    <button id="btn-add-product" class="btn btn-primary">+ Thêm sản phẩm</button>
+                    <a href="index.html" class="btn btn-outline">Về trang chủ</a>
+                </div>
+            </div>
+
+            <div id="product-admin-list" class="product-admin-list">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+
+        <div id="access-denied" style="display: none; text-align: center; padding: 60px 20px;">
+            <h2>Không có quyền truy cập</h2>
+            <p class="muted">Trang này chỉ dành cho quản trị viên.</p>
+            <a href="index.html" class="btn btn-primary">Về trang chủ</a>
+        </div>
+    </main>
+
+    <!-- Modal Add/Edit Product -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Thêm sản phẩm</h2>
+                <button class="modal-close" type="button">&times;</button>
+            </div>
+            <form id="product-form" class="form-shell">
+                <div class="input-control">
+                    <label for="prod-title">Tên sản phẩm *</label>
+                    <input id="prod-title" name="title" type="text" required>
+                </div>
+                <div class="form-row-2">
+                    <div class="input-control">
+                        <label for="prod-brand">Thương hiệu *</label>
+                        <input id="prod-brand" name="brand" type="text" required>
+                    </div>
+                    <div class="input-control">
+                        <label for="prod-price">Giá (VND) *</label>
+                        <input id="prod-price" name="price" type="number" min="0" required>
+                    </div>
+                </div>
+                <div class="input-control">
+                    <label for="prod-category">Loại *</label>
+                    <select id="prod-category" name="category" required>
+                        <option value="">Chọn loại</option>
+                        <option value="sneakers">Sneakers</option>
+                        <option value="running">Chạy bộ</option>
+                        <option value="sandal">Sandal / dép</option>
+                        <option value="casual">Casual</option>
+                        <option value="formal">Giày tây</option>
+                        <option value="boots">Boots</option>
+                        <option value="loafers">Loafers</option>
+                        <option value="kids">Trẻ em</option>
+                        <option value="orthopedic">Hỗ trợ</option>
+                    </select>
+                </div>
+                <div class="input-control">
+                    <label for="prod-image">URL hình ảnh *</label>
+                    <input id="prod-image" name="image" type="url" required placeholder="https://...">
+                </div>
+                <div class="input-control">
+                    <label for="prod-size-input">Kích cỡ (nhập số và nhấn Enter)</label>
+                    <input id="prod-size-input" type="number" min="28" max="50" placeholder="Nhập size (28-50)">
+                    <div id="prod-sizes" class="sizes-input"></div>
+                </div>
+                <div class="input-control">
+                    <label for="prod-description">Mô tả</label>
+                    <textarea id="prod-description" name="description" rows="4"></textarea>
+                </div>
+                <div class="form-row">
+                    <button type="submit" class="btn btn-primary">Lưu</button>
+                    <button type="button" class="btn btn-outline" id="btn-cancel">Hủy</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check admin access
+            if (typeof Auth === 'undefined' || !Auth.isAdmin()) {
+                document.getElementById('access-denied').style.display = 'block';
+                return;
+            }
+
+            document.getElementById('admin-content').style.display = 'block';
+
+            // Auth menu
+            const authArea = document.getElementById('auth-area');
+            const menuBody = document.getElementById('account-menu-body');
+            const toggleBtn = document.getElementById('account-toggle');
+
+            function renderMenu() {
+                const user = Auth.currentUser();
+                if (user) {
+                    menuBody.innerHTML = `
+                        <div class="muted">Xin chào, <strong>${user.name}</strong></div>
+                        <div class="muted">${user.username || ''}</div>
+                        <button id="logout-btn" class="btn btn-primary btn-block">Đăng xuất</button>
+                    `;
+                    const btn = menuBody.querySelector('#logout-btn');
+                    if (btn) {
+                        btn.addEventListener('click', () => {
+                            Auth.logout();
+                            location.href = 'index.html';
+                        });
+                    }
+                } else {
+                    menuBody.innerHTML = `
+                        <a href="login.html" class="btn btn-primary btn-block">Đăng nhập</a>
+                        <a href="register.html" class="btn btn-outline btn-block">Đăng ký</a>
+                    `;
+                }
+            }
+
+            toggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                renderMenu();
+                authArea.classList.toggle('open');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!authArea.contains(e.target)) authArea.classList.remove('open');
+            });
+
+            renderMenu();
+
+            // Product management
+            const PRODUCTS_STORAGE_KEY = 'admin_products_v1';
+            let products = [];
+            let editingId = null;
+            let selectedSizes = [];
+
+            function loadProducts() {
+                try {
+                    const stored = localStorage.getItem(PRODUCTS_STORAGE_KEY);
+                    if (stored) {
+                        products = JSON.parse(stored);
+                    } else {
+                        // Load from JSON file as initial data
+                        fetch('data/products.json')
+                            .then(res => res.json())
+                            .then(data => {
+                                products = Array.isArray(data) ? data : data.products || [];
+                                saveProducts();
+                                renderProductList();
+                            })
+                            .catch(() => {
+                                products = [];
+                                renderProductList();
+                            });
+                        return;
+                    }
+                } catch {
+                    products = [];
+                }
+                renderProductList();
+            }
+
+            function saveProducts() {
+                localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(products));
+            }
+
+            function renderProductList() {
+                const container = document.getElementById('product-admin-list');
+                if (!container) return;
+
+                if (products.length === 0) {
+                    container.innerHTML = '<p class="muted">Chưa có sản phẩm nào. Nhấn "Thêm sản phẩm" để bắt đầu.</p>';
+                    return;
+                }
+
+                container.innerHTML = products.map(p => {
+                    const sizes = Array.isArray(p.sizes) ? p.sizes : [];
+                    const firstSize = sizes.length ? sizes[0] : '';
+                    const price = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(p.price || 0);
+                    return `
+                        <div class="product-admin-item" data-id="${p.id}">
+                            <img src="${p.image || 'assets/placeholder.jpg'}" alt="${p.title}">
+                            <div class="product-admin-info">
+                                <h3>${p.title}</h3>
+                                <p>${p.brand || ''} • ${p.category || ''}</p>
+                                <p>Size: ${firstSize || 'N/A'}</p>
+                            </div>
+                            <div class="product-admin-price">${price}</div>
+                            <div class="product-admin-actions">
+                                <button class="btn btn-sm btn-outline" onclick="editProduct('${p.id}')">Sửa</button>
+                                <button class="btn btn-sm" style="background: #ef4444; color: #fff;" onclick="deleteProduct('${p.id}')">Xóa</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            window.editProduct = function(id) {
+                const product = products.find(p => p.id === id);
+                if (!product) return;
+
+                editingId = id;
+                document.getElementById('modal-title').textContent = 'Sửa sản phẩm';
+                document.getElementById('prod-title').value = product.title || '';
+                document.getElementById('prod-brand').value = product.brand || '';
+                document.getElementById('prod-price').value = product.price || '';
+                document.getElementById('prod-category').value = product.category || '';
+                document.getElementById('prod-image').value = product.image || '';
+                document.getElementById('prod-description').value = product.description || '';
+                selectedSizes = Array.isArray(product.sizes) ? [...product.sizes] : [];
+                renderSizes();
+                document.getElementById('product-modal').classList.add('active');
+            };
+
+            window.deleteProduct = function(id) {
+                if (!confirm('Bạn có chắc muốn xóa sản phẩm này?')) return;
+                products = products.filter(p => p.id !== id);
+                saveProducts();
+                renderProductList();
+            };
+
+            function renderSizes() {
+                const container = document.getElementById('prod-sizes');
+                container.innerHTML = selectedSizes.map(size => `
+                    <span class="size-tag">
+                        ${size}
+                        <button type="button" onclick="removeSize(${size})">&times;</button>
+                    </span>
+                `).join('');
+            }
+
+            window.removeSize = function(size) {
+                selectedSizes = selectedSizes.filter(s => s !== size);
+                renderSizes();
+            };
+
+            document.getElementById('prod-size-input').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const size = parseInt(e.target.value);
+                    if (size >= 28 && size <= 50 && !selectedSizes.includes(size)) {
+                        selectedSizes.push(size);
+                        selectedSizes.sort((a, b) => a - b);
+                        renderSizes();
+                        e.target.value = '';
+                    }
+                }
+            });
+
+            document.getElementById('btn-add-product').addEventListener('click', () => {
+                editingId = null;
+                document.getElementById('modal-title').textContent = 'Thêm sản phẩm';
+                document.getElementById('product-form').reset();
+                selectedSizes = [];
+                renderSizes();
+                document.getElementById('product-modal').classList.add('active');
+            });
+
+            document.getElementById('product-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const formData = new FormData(e.target);
+                const product = {
+                    id: editingId || 'p' + Date.now(),
+                    title: formData.get('title'),
+                    brand: formData.get('brand'),
+                    price: parseInt(formData.get('price')) || 0,
+                    category: formData.get('category'),
+                    image: formData.get('image'),
+                    description: formData.get('description') || '',
+                    sizes: selectedSizes.length ? [selectedSizes[0]] : [],
+                    createdAt: editingId ? products.find(p => p.id === editingId)?.createdAt : new Date().toISOString()
+                };
+
+                if (editingId) {
+                    const index = products.findIndex(p => p.id === editingId);
+                    if (index >= 0) products[index] = product;
+                } else {
+                    products.push(product);
+                }
+
+                saveProducts();
+                renderProductList();
+                document.getElementById('product-modal').classList.remove('active');
+            });
+
+            document.querySelector('.modal-close').addEventListener('click', () => {
+                document.getElementById('product-modal').classList.remove('active');
+            });
+
+            document.getElementById('btn-cancel').addEventListener('click', () => {
+                document.getElementById('product-modal').classList.remove('active');
+            });
+
+            document.getElementById('product-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'product-modal') {
+                    document.getElementById('product-modal').classList.remove('active');
+                }
+            });
+
+            loadProducts();
+
+            // Check if edit parameter in URL
+            const params = new URLSearchParams(location.search);
+            const editId = params.get('edit');
+            if (editId) {
+                setTimeout(() => editProduct(editId), 300);
+            }
+        });
+    </script>
+</body>
+
+</html>
+

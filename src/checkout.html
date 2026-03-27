@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Thanh toán - ShoeStore</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <script src="js/auth.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/checkout.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo-wrap"><a href="index.html" class="logo">ShoeStore</a></div>
+            <form id="search-form" class="search"><input name="s" type="search" placeholder="Tìm..."><button>🔍</button></form>
+            <nav class="main-nav"><a href="#">Nam</a><a href="#">Nữ</a></nav>
+            <div class="header-actions"><a href="cart.html" class="icon-btn">🛒<span id="cart-count" class="badge">0</span></a>
+                <div id="auth-area"><a href="login.html">Đăng nhập</a></div>
+            </div>
+        </div>
+    </header>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const a = document.getElementById('auth-area');
+            if (a && typeof Auth !== 'undefined') {
+                const u = Auth.currentUser();
+                if (u) a.innerHTML = `<span class="muted">Xin chào, ${u.name}</span> <button id="logout-btn" class="btn btn-link">Đăng xuất</button>`;
+                const btn = document.getElementById('logout-btn');
+                if (btn) btn.addEventListener('click', () => {
+                    Auth.logout();
+                    location.href = 'index.html';
+                });
+            }
+        });
+    </script>
+
+    <main class="container checkout-page">
+        <h1>Thanh toán</h1>
+        <section class="checkout-grid">
+            <form id="checkout-form" class="checkout-form form-shell" data-requires-auth="true" novalidate>
+                <h2 class="form-title">Thông tin giao hàng</h2>
+                <div class="form-grid">
+                    <div class="input-control">
+                        <label for="name">Họ tên</label>
+                        <input id="name" name="name" type="text" required placeholder="Nguyễn Văn A">
+                    </div>
+                    <div class="input-control">
+                        <label for="phone">Số điện thoại</label>
+                        <input id="phone" name="phone" type="tel" required placeholder="09xx xxx xxx">
+                    </div>
+                </div>
+
+                <div class="input-control">
+                    <label for="address">Địa chỉ</label>
+                    <textarea id="address" name="address" required placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành phố"></textarea>
+                </div>
+
+                <div class="input-control">
+                    <label for="note">Ghi chú (không bắt buộc)</label>
+                    <input id="note" name="note" type="text" placeholder="Hẹn giờ giao, lưu ý bảo vệ...">
+                </div>
+
+                <div class="input-control">
+                    <label>Phương thức thanh toán</label>
+                    <div class="form-row">
+                        <label class="form-inline"><input type="radio" name="payment" value="cod" checked> Thanh toán khi nhận hàng (COD)</label>
+                        <label class="form-inline"><input type="radio" name="payment" value="online"> Thanh toán trực tuyến</label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-block">Xác nhận và thanh toán</button>
+                </div>
+            </form>
+
+            <aside class="order-summary">
+                <h2>Đơn hàng</h2>
+                <div id="checkout-cart-items"></div>
+                <div class="summary-total">Tạm tính: <strong id="checkout-subtotal">₫0</strong></div>
+            </aside>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            Auth.requireAuth('checkout.html');
+        });
+    </script>
+
+    <script>
+        // minimal cart render (checkout.js can be more advanced)
+        document.addEventListener('DOMContentLoaded', () => {
+            const cart = (function() {
+                try {
+                    return JSON.parse(localStorage.getItem('site_cart_v1') || '{}');
+                } catch {
+                    return {};
+                }
+            })();
+            const items = Object.values(cart);
+            const wrap = document.getElementById('checkout-cart-items');
+            let subtotal = 0;
+            if (!wrap) return;
+            if (items.length === 0) {
+                wrap.innerHTML = '<div class="cart-empty">Giỏ hàng trống</div>';
+                document.getElementById('checkout-subtotal').textContent = '₫0';
+                return;
+            }
+            wrap.innerHTML = '';
+            items.forEach(it => {
+                subtotal += (it.price || 0) * (it.qty || 1);
+                const div = document.createElement('div');
+                div.className = 'summary-row';
+                div.innerHTML = `<div class="s-meta"><div class="s-title">${it.title}</div><div class="s-qty">x${it.qty}</div></div><div class="s-price">${new Intl.NumberFormat('vi-VN',{style:'currency',currency:'VND'}).format((it.price||0)*(it.qty||1))}</div>`;
+                wrap.appendChild(div);
+            });
+            document.getElementById('checkout-subtotal').textContent = new Intl.NumberFormat('vi-VN', {
+                style: 'currency',
+                currency: 'VND'
+            }).format(subtotal);
+        });
+    </script>
+</body>
+
+</html>

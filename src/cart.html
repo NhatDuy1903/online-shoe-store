@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Giỏ hàng - ShoeStore</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <script src="js/auth.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo-wrap"><a href="index.html" class="logo">ShoeStore</a></div>
+            <form id="search-form" class="search"><input name="s" type="search" placeholder="Tìm..."><button>🔍</button></form>
+            <nav class="main-nav"><a href="#">Nam</a><a href="#">Nữ</a></nav>
+            <div class="header-actions"><a href="cart.html" class="icon-btn">🛒<span id="cart-count" class="badge">0</span></a>
+                <div id="auth-area"><a href="login.html">Đăng nhập</a></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Giỏ hàng của bạn</h1>
+        <div id="cart-items"></div>
+        <div class="cart-actions">
+            <div>Tạm tính: <span id="cart-subtotal">₫0</span></div>
+            <a id="checkout-link" class="btn btn-primary" href="checkout.html">Tiến hành thanh toán</a>
+        </div>
+    </main>
+
+    <script>
+        // render cart from localStorage
+        function formatPrice(v) {
+            return new Intl.NumberFormat('vi-VN', {
+                style: 'currency',
+                currency: 'VND'
+            }).format(v || 0);
+        }
+
+        function loadCart() {
+            try {
+                return JSON.parse(localStorage.getItem('site_cart_v1') || '{}');
+            } catch {
+                return {};
+            }
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem('site_cart_v1', JSON.stringify(cart));
+        }
+
+        function render() {
+            const itemsWrap = document.getElementById('cart-items');
+            const cart = loadCart();
+            const items = Object.values(cart);
+            if (!itemsWrap) return;
+            if (items.length === 0) {
+                itemsWrap.innerHTML = '<div class="cart-empty">Giỏ hàng trống</div>';
+                document.getElementById('cart-subtotal').textContent = formatPrice(0);
+                return;
+            }
+            itemsWrap.innerHTML = '';
+            let subtotal = 0;
+            items.forEach(it => {
+                subtotal += (it.price || 0) * (it.qty || 0);
+                const row = document.createElement('div');
+                row.className = 'cart-row';
+                row.innerHTML = `
+                    <img src="${it.image || 'assets/placeholder.jpg'}" alt="${it.title}" class="cart-thumb">
+                    <div class="cart-meta">
+                        <div class="cart-title">${it.title}</div>
+                        <div>Số lượng: <input class="cart-qty-input" data-id="${it.id}" type="number" min="1" value="${it.qty||1}"></div>
+                        <button class="cart-remove" data-id="${it.id}">Xóa</button>
+                    </div>
+                    <div class="cart-price">${formatPrice((it.price||0)*(it.qty||1))}</div>
+                `;
+                itemsWrap.appendChild(row);
+            });
+            document.getElementById('cart-subtotal').textContent = formatPrice(subtotal);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // auth area
+            const authArea = document.getElementById('auth-area');
+            const user = Auth.currentUser();
+            if (user) authArea.innerHTML = `<span>Xin chào, ${user.name}</span>`;
+            else authArea.innerHTML = `<a href="login.html">Đăng nhập</a>`;
+
+            render();
+
+            document.body.addEventListener('click', (e) => {
+                const rem = e.target.closest('.cart-remove');
+                if (rem) {
+                    const id = rem.dataset.id;
+                    const cart = loadCart();
+                    delete cart[id];
+                    saveCart(cart);
+                    render();
+                    return;
+                }
+            });
+            document.body.addEventListener('change', (e) => {
+                const input = e.target.closest('.cart-qty-input');
+                if (input) {
+                    const id = input.dataset.id;
+                    const v = Number(input.value) || 1;
+                    const cart = loadCart();
+                    if (cart[id]) cart[id].qty = v;
+                    saveCart(cart);
+                    render();
+                }
+            });
+
+            // checkout protection
+            document.getElementById('checkout-link').addEventListener('click', (ev) => {
+                if (!Auth.isLoggedIn()) {
+                    ev.preventDefault();
+                    const redirect = encodeURIComponent('checkout.html');
+                    location.href = `login.html?redirect=${redirect}`;
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

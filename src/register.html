@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Đăng ký - ShoeStore</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <script src="js/auth.js" defer></script>
+</head>
+
+<body class="auth-page">
+    <main class="container auth-container">
+        <div class="auth-card form-shell">
+            <h1 class="form-title">Tạo tài khoản</h1>
+            <form id="register-form" class="form-card" autocomplete="on">
+                <div class="input-control">
+                    <label for="reg-name">Họ và tên</label>
+                    <input id="reg-name" name="name" type="text" required placeholder="Nguyễn Văn A">
+                </div>
+                <div class="input-control">
+                    <label for="reg-username">Tài khoản</label>
+                    <input id="reg-username" name="username" type="text" required placeholder="Nhập tài khoản">
+                </div>
+                <div class="input-control">
+                    <label for="reg-password">Mật khẩu</label>
+                    <input id="reg-password" name="password" type="password" required placeholder="Ít nhất 6 ký tự">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Đăng ký</button>
+
+                <p class="center">Đã có tài khoản? <a href="login.html">Đăng nhập</a></p>
+                <div id="msg" class="form-msg muted"></div>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        (function() {
+            document.addEventListener('DOMContentLoaded', () => {
+                const params = new URLSearchParams(location.search);
+                const redirect = params.get('redirect') ? decodeURIComponent(params.get('redirect')) : 'index.html';
+                const form = document.getElementById('register-form');
+                const msgEl = document.getElementById('msg');
+
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const fd = new FormData(form);
+                    const res = Auth.register({
+                        name: fd.get('name'),
+                        username: fd.get('username'),
+                        password: fd.get('password')
+                    });
+                    if (!res.ok) {
+                        msgEl.style.color = '';
+                        msgEl.textContent = res.error;
+                        return;
+                    }
+                    // show success message then redirect (user already logged in by register)
+                    msgEl.style.color = 'green';
+                    msgEl.textContent = 'Đăng ký thành công. Chuyển hướng...';
+                    setTimeout(() => location.href = redirect, 900);
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>
